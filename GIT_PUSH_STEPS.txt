@@ -1,0 +1,74 @@
+# Git Push Instructions for Recipe Manager
+
+## IMPORTANT: After Installing Git
+
+1. **Close and reopen your PowerShell/Command Prompt** (Git needs to be in PATH)
+2. Or restart your computer if that doesn't work
+
+## Step-by-Step Commands
+
+Once Git is recognized, run these commands in order:
+
+### 1. Navigate to your project folder
+```bash
+cd "C:\Users\epicaryan\Downloads\java DA"
+```
+
+### 2. Initialize Git repository
+```bash
+git init
+```
+
+### 3. Add remote repository
+```bash
+git remote add origin https://github.com/AryanChakravarty/RecipeManager.git
+```
+
+### 4. Add all files (respects .gitignore)
+```bash
+git add .
+```
+
+### 5. Check what will be committed
+```bash
+git status
+```
+
+### 6. Commit files
+```bash
+git commit -m "Initial commit: Recipe Manager Spring Boot application"
+```
+
+### 7. Set main branch
+```bash
+git branch -M main
+```
+
+### 8. Push to GitHub
+```bash
+git push -u origin main
+```
+
+## If you get authentication error:
+
+You'll need to authenticate. Options:
+
+**Option A: Use Personal Access Token**
+1. Go to GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
+2. Generate new token with `repo` permissions
+3. Use token as password when pushing
+
+**Option B: Use GitHub Desktop** (Easier)
+1. Download: https://desktop.github.com/
+2. Sign in and add your local repository
+3. Commit and push through the GUI
+
+## Verify Git Installation
+
+Run this to check if Git is working:
+```bash
+git --version
+```
+
+If it shows a version number, Git is ready!
+

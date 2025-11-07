@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍳 Recipe Manager</h1>
+            <a th:href="@{/recipes/new}" class="btn btn-primary">Add New Recipe</a>
+        </header>
+
+        <div class="search-section">
+            <form th:action="@{/recipes}" method="get" class="search-form">
+                <input type="text" name="search" th:value="${param.search}" 
+                       placeholder="Search recipes..." class="search-input">
+                <select name="searchType" class="search-select">
+                    <option value="">Search by Name</option>
+                    <option value="ingredient">Search by Ingredient</option>
+                    <option value="cuisine">Search by Cuisine</option>
+                </select>
+                <button type="submit" class="btn btn-search">Search</button>
+                <a th:href="@{/recipes}" class="btn btn-secondary">Clear</a>
+            </form>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="recipes-grid" th:if="${recipes != null and !recipes.isEmpty()}">
+            <div class="recipe-card" th:each="recipe : ${recipes}">
+                <div class="recipe-header">
+                    <h2 th:text="${recipe.name}"></h2>
+                    <span class="cuisine-badge" th:text="${recipe.cuisine}"></span>
+                </div>
+                <p class="recipe-description" th:text="${recipe.description}"></p>
+                <div class="recipe-meta">
+                    <span>⏱️ <span th:text="${recipe.prepTime}"></span> min prep</span>
+                    <span>🔥 <span th:text="${recipe.cookTime}"></span> min cook</span>
+                    <span>👥 <span th:text="${recipe.servings}"></span> servings</span>
+                </div>
+                <div class="recipe-actions">
+                    <a th:href="@{/recipes/{id}(id=${recipe.id})}" class="btn btn-view">View</a>
+                    <a th:href="@{/recipes/{id}/edit(id=${recipe.id})}" class="btn btn-edit">Edit</a>
+                    <form th:action="@{/recipes/{id}/delete(id=${recipe.id})}" method="post" 
+                          style="display: inline;" 
+                          onsubmit="return confirm('Are you sure you want to delete this recipe?');">
+                        <button type="submit" class="btn btn-delete">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${recipes == null or recipes.isEmpty()}" class="empty-state">
+            <p>No recipes found. <a th:href="@{/recipes/new}">Add your first recipe!</a></p>
+        </div>
+    </div>
+</body>
+</html>
+
